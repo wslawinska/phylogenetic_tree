@@ -1,5 +1,6 @@
 from io import StringIO
 from Bio import Phylo
+from src.tree_model import Node
 
 
 def load_tree_from_string(newick_str):
@@ -35,3 +36,14 @@ def relabel_leaf_biopython(tree, old_label, new_label):
     for clade in tree.get_terminals():
         if clade.name == old_label:
             clade.name = new_label
+
+def _clade_to_node(clade):
+    """Zamienia pojedynczy klad Bio.Phylo na obiekt klasy Node."""
+    children = [_clade_to_node(child) for child in clade.clades]
+    return Node(label=clade.name, children=children)
+
+
+def parse_newick_biopython(newick_str):
+    """Wczytuje napis w formacie Newick przez Bio.Phylo i zwraca drzewo Node."""
+    bio_tree = load_tree_from_string(newick_str)
+    return _clade_to_node(bio_tree.root)
