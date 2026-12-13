@@ -34,18 +34,20 @@ def parse_newick(newick_str):
 
         elif char == ",":
             # przecinek = koniec nazwy poprzedniego liścia
+            if not stack:
+                raise ValueError("Struktura drzewa jest błędna, przecinek znajduje się poza nawiasami.")
             if current_label.strip():
                 stack[-1].children.append(Node(label=current_label.strip()))
                 current_label = ""
 
         elif char == ")":
-            # nawias zamykający = zamknięcie obecnego węzła
+            # nawias zamykający = zamknięcie bieżącego poddrzewa
+            if not stack:
+                raise ValueError("Napis zawiera za dużo nawiasów zamykających.")
             if current_label.strip():
                 stack[-1].children.append(Node(label=current_label.strip()))
                 current_label = ""
 
-            if not stack:
-                raise ValueError("W napisie występuje za dużo nawiasów zamykających.")
             finished_node = stack.pop()
 
             if len(finished_node.children) == 0:
