@@ -1,7 +1,3 @@
-from __future__ import annotations
-from typing import List, Optional
-
-
 class Node:
     """Klasa reprezentująca pojedynczy węzeł lub liść drzewa."""
 
@@ -35,7 +31,7 @@ class Node:
     def to_newick(self, is_root=True):
         """Zamienia strukturę drzewa z powrotem na napis w formacie Newick."""
         if self.is_leaf():
-            result = self.label
+            result = self.label or ""
         else:
             parts = []
             for child in self.children:

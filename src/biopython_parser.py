@@ -37,6 +37,7 @@ def relabel_leaf_biopython(tree, old_label, new_label):
         if clade.name == old_label:
             clade.name = new_label
 
+
 def _clade_to_node(clade):
     """Zamienia pojedynczy klad Bio.Phylo na obiekt klasy Node."""
     children = [_clade_to_node(child) for child in clade.clades]

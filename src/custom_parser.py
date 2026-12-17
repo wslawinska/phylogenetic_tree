@@ -54,7 +54,7 @@ def parse_newick(newick_str):
                 raise ValueError("Struktura drzewa jest błędna, zawiera puste nawiasy.")
 
         else:
-            # Zbieramy kolejne litery nazwy liścia
+            # zbieramy kolejne litery nazwy liścia
             current_label += char
 
     if stack:
